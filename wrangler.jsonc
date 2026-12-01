@@ -1,12 +1,19 @@
 {
-  // PostalCR API: archivos estáticos servidos por Cloudflare, sin código propio.
+  // PostalCR API: archivos estáticos servidos por Cloudflare. Un Worker pequeño (src/index.ts)
+  // registra cada solicitud para saber quién usa la API y luego entrega el archivo.
   "name": "postalcr-api",
+  "main": "src/index.ts",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
+    // Pasar todas las solicitudes por el Worker para registrarlas (también los 404).
+    "run_worker_first": true,
     // Rutas inexistentes responden 404 sin cuerpo.
     "not_found_handling": "none"
   },
+  // Uso de la API (consultas SQL, 90 días). Ver src/index.ts.
+  "analytics_engine_datasets": [{ "binding": "USO", "dataset": "postalcr_api" }],
   "routes": [{ "pattern": "api.postalcr.dev", "custom_domain": true }],
   "workers_dev": false,
   // Registros y trazas en el panel de Cloudflare (Workers → postalcr-api → Observability).

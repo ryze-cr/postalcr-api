@@ -1,6 +1,6 @@
 # Política de seguridad
 
-La API es un conjunto de archivos estáticos de solo lectura: no tiene cuentas, formularios, base de datos ni código que corra en el servidor. Aun así, los reportes de seguridad son bienvenidos.
+La API es un conjunto de archivos estáticos de solo lectura: no tiene cuentas, formularios ni base de datos. El único código en el servidor es un Worker pequeño ([`src/index.ts`](src/index.ts)) que registra estadísticas de uso anónimas y entrega el archivo. Aun así, los reportes de seguridad son bienvenidos.
 
 ## Qué reportar
 

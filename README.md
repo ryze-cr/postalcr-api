@@ -15,6 +15,7 @@ API JSON gratuita con las **7 provincias, 84 cantones y 494 distritos de Costa R
 
 - Sin API key, sin registro, sin límites. CORS abierto: funciona desde el navegador, una app o un servidor.
 - Archivos estáticos en la red de Cloudflare: rápidos desde cualquier país.
+- Estadísticas de uso anónimas: ruta, país, sitio de origen y tipo de cliente. La IP no se guarda; solo un identificador que cambia cada día.
 - Cada distrito trae el enlace a su página en [postalcr.dev](https://postalcr.dev), para mostrarle a tus usuarios dónde queda.
 
 ## El código postal de Costa Rica
